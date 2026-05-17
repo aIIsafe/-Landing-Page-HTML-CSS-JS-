@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Студия веб-дизайна — разработка сайтов, UI/UX и брендинг. Создаём цифровые продукты с характером.">
+  <title>NovaPixel — Студия веб-дизайна</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#0a0a0f',
+            darker: '#050508',
+            neon: {
+              purple: '#a855f7',
+              cyan: '#22d3ee',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-gray-100 font-sans antialiased overflow-x-hidden">
+
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="#home" class="flex items-center gap-2 group" aria-label="NovaPixel — на главную">
+          <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-neon-purple to-neon-cyan flex items-center justify-center text-dark font-bold text-sm group-hover:shadow-neon transition-shadow">N</span>
+          <span class="font-display font-semibold text-lg tracking-tight">Nova<span class="text-neon-cyan">Pixel</span></span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8" aria-label="Основная навигация">
+          <a href="#home" class="nav-link">Главная</a>
+          <a href="#services" class="nav-link">Услуги</a>
+          <a href="#portfolio" class="nav-link">Портфолио</a>
+          <a href="#contact" class="nav-link">Контакты</a>
+        </nav>
+
+        <a href="#contact" class="hidden md:inline-flex btn-glow text-sm py-2.5 px-5">Связаться</a>
+
+        <button
+          type="button"
+          id="burger-btn"
+          class="md:hidden relative w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-lg border border-white/10 hover:border-neon-purple/50 transition-colors"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="burger-line w-5 h-0.5 bg-gray-200 rounded-full"></span>
+          <span class="burger-line w-5 h-0.5 bg-gray-200 rounded-full"></span>
+          <span class="burger-line w-5 h-0.5 bg-gray-200 rounded-full"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="fixed inset-0 z-40 md:hidden pointer-events-none" aria-hidden="true">
+    <div id="menu-overlay" class="absolute inset-0 bg-darker/90 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+    <nav class="mobile-menu-panel absolute top-0 right-0 w-full max-w-xs h-full bg-darker border-l border-white/10 translate-x-full transition-transform duration-300 ease-out pt-24 px-6 flex flex-col gap-6" aria-label="Мобильная навигация">
+      <a href="#home" class="mobile-nav-link text-xl font-display">Главная</a>
+      <a href="#services" class="mobile-nav-link text-xl font-display">Услуги</a>
+      <a href="#portfolio" class="mobile-nav-link text-xl font-display">Портфолио</a>
+      <a href="#contact" class="mobile-nav-link text-xl font-display">Контакты</a>
+      <a href="#contact" class="btn-glow text-center mt-4 mobile-nav-link">Связаться</a>
+    </nav>
+  </div>
+
+  <main>
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+      <div class="hero-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute top-1/4 -left-32 w-96 h-96 bg-neon-purple/20 rounded-full blur-[120px] animate-float-slow" aria-hidden="true"></div>
+      <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-neon-cyan/15 rounded-full blur-[120px] animate-float-slow animation-delay-2" aria-hidden="true"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+        <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-neon-purple/30 bg-neon-purple/10 text-neon-purple text-sm font-medium mb-6 animate-fade-in-up">
+          <span class="w-2 h-2 rounded-full bg-neon-cyan animate-pulse"></span>
+          Студия веб-дизайна нового поколения
+        </p>
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight max-w-4xl animate-fade-in-up animation-delay-1">
+          Создаём <span class="gradient-text">цифровые</span> впечатления, которые запоминаются
+        </h1>
+        <p class="mt-6 text-lg sm:text-xl text-gray-400 max-w-2xl leading-relaxed animate-fade-in-up animation-delay-2">
+          Разрабатываем сайты, интерфейсы и бренды для амбициозных компаний. От идеи до запуска — с вниманием к деталям и трендам.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4 animate-fade-in-up animation-delay-3">
+          <a href="#contact" class="btn-glow btn-glow--hero text-base px-8 py-4">Обсудить проект</a>
+          <a href="#portfolio" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl border border-white/15 text-gray-300 hover:border-neon-cyan/50 hover:text-neon-cyan transition-all duration-300">
+            Смотреть работы
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="py-20 md:py-28 relative">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <h2 class="section-title">Услуги</h2>
+          <p class="section-subtitle mx-auto">Полный цикл digital-продукта — от стратегии до релиза</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <article class="service-card group">
+            <div class="service-card__icon">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </div>
+            <h3 class="text-xl font-display font-semibold mb-3">Разработка сайтов</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Адаптивные лендинги и корпоративные сайты на современном стеке. Быстрая загрузка и SEO из коробки.</p>
+          </article>
+          <article class="service-card group">
+            <div class="service-card__icon">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+            </div>
+            <h3 class="text-xl font-display font-semibold mb-3">Дизайн интерфейсов</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">UI/UX для веб и мобильных приложений. Прототипы, дизайн-системы и usability-тестирование.</p>
+          </article>
+          <article class="service-card group">
+            <div class="service-card__icon">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+            </div>
+            <h3 class="text-xl font-display font-semibold mb-3">Брендинг</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Логотип, фирменный стиль и визуальный язык бренда. Узнаваемость на всех touchpoint'ах.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="py-20 md:py-28 bg-darker/50 relative">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <h2 class="section-title">Портфолио</h2>
+          <p class="section-subtitle mx-auto">Избранные проекты, которыми мы гордимся</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
+          <article class="portfolio-card">
+            <img src="ASSETS/Dashboard%20Analytics.png" alt="Dashboard Analytics — FinTech" width="800" height="600" loading="lazy" class="portfolio-card__img">
+            <div class="portfolio-card__overlay">
+              <span class="text-neon-cyan text-xs font-medium uppercase tracking-wider">FinTech</span>
+              <h3 class="text-lg font-display font-semibold mt-1">Dashboard Analytics</h3>
+            </div>
+          </article>
+          <article class="portfolio-card">
+            <img src="ASSETS/Creative%20Studio.png" alt="Creative Studio — Agency" width="800" height="600" loading="lazy" class="portfolio-card__img">
+            <div class="portfolio-card__overlay">
+              <span class="text-neon-cyan text-xs font-medium uppercase tracking-wider">Agency</span>
+              <h3 class="text-lg font-display font-semibold mt-1">Creative Studio</h3>
+            </div>
+          </article>
+          <article class="portfolio-card">
+            <img src="ASSETS/Cloud%20Platform.png" alt="Cloud Platform — SaaS" width="800" height="600" loading="lazy" class="portfolio-card__img">
+            <div class="portfolio-card__overlay">
+              <span class="text-neon-cyan text-xs font-medium uppercase tracking-wider">SaaS</span>
+              <h3 class="text-lg font-display font-semibold mt-1">Cloud Platform</h3>
+            </div>
+          </article>
+          <article class="portfolio-card">
+            <img src="ASSETS/Fashion%20Store.png" alt="Fashion Store — E-commerce" width="800" height="600" loading="lazy" class="portfolio-card__img">
+            <div class="portfolio-card__overlay">
+              <span class="text-neon-cyan text-xs font-medium uppercase tracking-wider">E-commerce</span>
+              <h3 class="text-lg font-display font-semibold mt-1">Fashion Store</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-20 md:py-28 relative">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+          <div>
+            <h2 class="section-title text-left">Контакты</h2>
+            <p class="text-gray-400 mt-4 leading-relaxed">
+              Расскажите о проекте — ответим в течение 24 часов. Первая консультация бесплатна.
+            </p>
+            <ul class="mt-8 space-y-4 text-gray-400">
+              <li class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-lg bg-neon-purple/10 flex items-center justify-center text-neon-purple">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </span>
+                hello@novapixel.studio
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-lg bg-neon-cyan/10 flex items-center justify-center text-neon-cyan">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </span>
+                Москва, Россия
+              </li>
+            </ul>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div>
+              <label for="name" class="form-label">Имя</label>
+              <input type="text" id="name" name="name" required autocomplete="name" class="form-input" placeholder="Как к вам обращаться?">
+            </div>
+            <div>
+              <label for="email" class="form-label">Email</label>
+              <input type="email" id="email" name="email" required autocomplete="email" class="form-input" placeholder="you@company.com">
+            </div>
+            <div>
+              <label for="message" class="form-label">Сообщение</label>
+              <textarea id="message" name="message" required rows="5" class="form-input resize-none" placeholder="Опишите задачу или идею проекта..."></textarea>
+            </div>
+            <button type="submit" class="btn-glow w-full py-4 text-base">Отправить заявку</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/5 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+      <p>&copy; <span id="year"></span> NovaPixel. Все права защищены.</p>
+      <p class="text-gray-600">Сделано с <span class="text-neon-purple">♥</span> в темноте</p>
+    </div>
+  </footer>
+
+  <div id="success-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__content">
+      <div class="modal__icon" aria-hidden="true">
+        <svg class="w-8 h-8 text-neon-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h3 id="modal-title" class="text-xl font-display font-semibold text-center mt-4">Ваша заявка принята!</h3>
+      <p class="text-gray-400 text-center text-sm mt-2">Мы свяжемся с вами в ближайшее время.</p>
+      <button type="button" id="modal-close-btn" class="btn-glow w-full mt-6 py-3">Отлично</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
